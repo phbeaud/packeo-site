@@ -20,7 +20,7 @@ const IMAGES = [
   `${BASE}images/produits/sacs-kraft.jpg`,
   `${BASE}images/produits/confezionamento-alimentare.i27211-kaxmrlR-w904-h452-l3.jpg`,
   `${BASE}images/produits/verre-conso.jpg`,
-  null,
+  `${BASE}images/produits/emballage-industriel.jpg`,
   `${BASE}images/produits/sur-mesure.jpg`,
 ];
 
