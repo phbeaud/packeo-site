@@ -52,7 +52,10 @@ export default function useSEO({
     if (breadcrumbs && breadcrumbs.length > 0) {
       setBreadcrumbJsonLd(breadcrumbs);
     }
-  }, [title, description, image, path, keywords, lang, breadcrumbs]);
+    // Les pages passent un littéral inline : dépendre de la référence relancerait
+    // l'effet à chaque render. On dépend donc du contenu sérialisé.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [title, description, image, path, keywords, lang, JSON.stringify(breadcrumbs)]);
 }
 
 function setMeta(name, content, attr = 'name') {

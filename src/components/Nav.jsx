@@ -118,6 +118,8 @@ export default function Nav() {
 
           <button
             aria-label={t.nav.menu}
+            aria-expanded={open}
+            aria-controls="nav-mobile-menu"
             onClick={() => setOpen((v) => !v)}
             className="lg:hidden flex flex-col gap-1.5 p-2"
           >
@@ -136,6 +138,8 @@ export default function Nav() {
       </div>
 
       <div
+        id="nav-mobile-menu"
+        inert={!open}
         className={`lg:hidden overflow-hidden transition-[max-height,opacity] duration-500 ${
           open ? 'max-h-[28rem] opacity-100 border-t border-ink-100' : 'max-h-0 opacity-0'
         }`}

@@ -83,15 +83,6 @@ export function IcoPot({ className, variant }) {
   );
 }
 
-export function IcoProtection({ className, variant }) {
-  const ink = useColors(variant);
-  return (
-    <Frame className={className}>
-      <path d="M32 4 L54 14 V32 Q54 48 32 58 Q10 48 10 32 V14 Z" stroke={ink} strokeWidth={STROKE} strokeLinejoin="round" />
-      <path d="M22 30 L30 38 L44 22" stroke={EMBER} strokeWidth={STROKE * 1.3} strokeLinecap="round" strokeLinejoin="round" />
-    </Frame>
-  );
-}
 
 export function IcoPalette({ className, variant }) {
   const ink = useColors(variant);

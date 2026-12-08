@@ -23,7 +23,7 @@ function detectInitialLang() {
 }
 
 function ScrollManager() {
-  const { pathname, hash } = useLocation();
+  const { pathname, hash, key } = useLocation();
   useEffect(() => {
     if (hash) {
       const id = hash.replace('#', '');
@@ -38,7 +38,7 @@ function ScrollManager() {
     } else {
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
-  }, [pathname, hash]);
+  }, [pathname, hash, key]);
   return null;
 }
 
@@ -55,7 +55,14 @@ function RevealManager() {
 
 function LocalizedApp() {
   const { lang } = useParams();
-  const validLang = ['fr', 'en'].includes(lang) ? lang : 'fr';
+  const isKnownLang = ['fr', 'en'].includes(lang);
+  const validLang = isKnownLang ? lang : 'fr';
+
+  // Code de langue inconnu (/xx/produits) : rediriger au lieu de servir
+  // la version française à une URL que personne ne devrait indexer.
+  if (!isKnownLang) {
+    return <Navigate to={`/${detectInitialLang()}`} replace />;
+  }
 
   return (
     <I18nProvider lang={validLang}>
@@ -69,7 +76,9 @@ function LocalizedApp() {
             <Route path="produits" element={<Produits />} />
             <Route path="approche" element={<Approche />} />
             <Route path="equipe" element={<Equipe />} />
-            <Route path="*" element={<Accueil />} />
+            {/* URL inconnue sous /:lang/ : on redirige vers l'accueil de la langue
+                plutôt que de servir la page d'accueil à une URL qui n'existe pas. */}
+            <Route path="*" element={<Navigate to={`/${validLang}`} replace />} />
           </Routes>
         </main>
         <Footer />

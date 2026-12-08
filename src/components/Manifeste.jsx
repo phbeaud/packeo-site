@@ -35,7 +35,7 @@ export default function Manifeste() {
             <h2 className="reveal font-display font-semibold text-display-xl tracking-tightest leading-[0.95]">
               {t.manifeste.titleA}
               <br />
-              {t.manifeste.titleB}{' '}
+              {t.manifeste.titleB ? <>{t.manifeste.titleB}{' '}</> : null}
               <span className="relative inline-block">
                 {t.manifeste.titleAccent}
                 <span

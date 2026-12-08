@@ -12,8 +12,6 @@ export const translations = {
     },
     common: {
       logoTagline: 'Emballage au prix manufacturier direct',
-      readMore: 'En savoir plus',
-      back: 'Retour',
     },
     hero: {
       eyebrow: 'Approvisionnement structuré — B2B',
@@ -72,7 +70,7 @@ export const translations = {
       sub: "Chaque jour, des milliers de cartons, palettes et conteneurs transitent dans une chaîne organisée — depuis l'usine jusqu'à votre quai.",
       flux: 'Flux continu',
       year: '52 sem / an',
-      live: 'Live footage',
+      live: 'Images en direct',
     },
     operations: {
       eyebrow: 'Opérations',
@@ -332,7 +330,6 @@ export const translations = {
       sub: "Partagez-nous votre réalité d'approvisionnement. Nous vous revenons avec une lecture concrète de votre flux actuel et des leviers d'optimisation qui s'appliquent à votre opération.",
       lines: {
         general: 'Général',
-        supply: 'Approvisionnement',
         phone: 'Téléphone',
       },
       form: {
@@ -349,11 +346,17 @@ export const translations = {
         confidential: "Vos informations sont confidentielles et utilisées uniquement pour l'analyse de votre demande.",
         submit: 'Recevoir mon analyse',
         emailSubject: "Demande d'analyse",
+        sending: 'Envoi…',
       },
       success: {
         title: 'Demande transmise.',
-        body: "Votre client courriel s'est ouvert avec votre demande pré-remplie. Une fois envoyée, notre équipe vous revient sous 48 heures avec une première lecture de votre flux.",
+        body: "Merci. Votre demande est bien arrivée chez nous. Notre équipe vous revient sous 48 heures avec une première lecture de votre flux.",
         again: '← Soumettre une autre demande',
+      },
+      error: {
+        title: "L'envoi a échoué.",
+        body: "Votre demande n'a pas pu être transmise. Écrivez-nous directement à info@packeo.ca ou appelez le 418 953-6132 — nous traitons votre demande de la même façon.",
+        retry: '← Réessayer',
       },
     },
     contactCTA: {
@@ -442,8 +445,6 @@ export const translations = {
     },
     common: {
       logoTagline: 'Packaging at direct manufacturer cost',
-      readMore: 'Learn more',
-      back: 'Back',
     },
     hero: {
       eyebrow: 'Structured supply — B2B',
@@ -762,7 +763,6 @@ export const translations = {
       sub: "Share your supply reality. We'll come back with a concrete read of your current flow and the optimization levers that apply to your operation.",
       lines: {
         general: 'General',
-        supply: 'Supply',
         phone: 'Phone',
       },
       form: {
@@ -779,11 +779,17 @@ export const translations = {
         confidential: 'Your information is confidential and used only to analyze your request.',
         submit: 'Receive my analysis',
         emailSubject: 'Analysis request',
+        sending: 'Sending…',
       },
       success: {
         title: 'Request sent.',
-        body: 'Your email client opened with your request pre-filled. Once sent, our team will respond within 48 hours with an initial read of your flow.',
+        body: 'Thank you. Your request reached us. Our team will respond within 48 hours with an initial read of your flow.',
         again: '← Submit another request',
+      },
+      error: {
+        title: "That didn't go through.",
+        body: 'Your request could not be sent. Email us directly at info@packeo.ca or call 418 953-6132 — we handle it exactly the same way.',
+        retry: '← Try again',
       },
     },
     contactCTA: {

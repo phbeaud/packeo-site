@@ -65,27 +65,6 @@
     transform: translateY(-2px);
   }
 
-  .marquee-track {
-    animation: marquee 42s linear infinite;
-  }
-}
-
-@keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-@keyframes subtlePulse {
-  0%, 100% {
-    opacity: 0.3;
-  }
-  50% {
-    opacity: 0.6;
-  }
 }
 
 @keyframes kenBurns {
@@ -97,28 +76,39 @@
   }
 }
 
-.grid-bg {
-  background-image:
-    linear-gradient(to right, rgba(10, 11, 13, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(10, 11, 13, 0.04) 1px, transparent 1px);
-  background-size: 80px 80px;
+/* Respecte le réglage système « Réduire les animations ».
+   Les contenus restent visibles : seules les animations sont neutralisées. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* Les sections animées au scroll doivent rester lisibles sans l'animation. */
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 
-.radial-fade {
-  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 40%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 40%, transparent 100%);
+/* Convoyeur (Conveyor.jsx) — déclarés ici une seule fois plutôt que
+   réinjectés par chaque instance de Lane et Belt. */
+@keyframes flow {
+  from { transform: translate(0, -50%); }
+  to { transform: translate(-50%, -50%); }
 }
 
-.noise {
-  position: relative;
+@keyframes flowReverse {
+  from { transform: translate(-50%, -50%); }
+  to { transform: translate(0, -50%); }
 }
 
-.noise::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.025;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+@keyframes beltGlow {
+  0% { transform: translateX(-100%); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: translateX(100%); opacity: 0; }
 }

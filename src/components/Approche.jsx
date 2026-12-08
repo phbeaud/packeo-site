@@ -36,7 +36,7 @@ export default function Approche() {
                   {t.approche.step} {s.n}
                 </span>
                 <span className="w-10 h-10 rounded-full border border-ink-100 flex items-center justify-center group-hover:border-ember/40 group-hover:bg-ember/5 transition-all duration-500">
-                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
                     <path d="M1 6H11M11 6L6.5 1.5M11 6L6.5 10.5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" className="text-ink-400 group-hover:text-ember transition-colors" />
                   </svg>
                 </span>

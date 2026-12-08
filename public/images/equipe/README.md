@@ -1,6 +1,6 @@
 # Photos de l'équipe
 
-Déposez les 3 portraits ici avec **exactement** ces noms de fichiers :
+Déposez les 4 portraits ici avec **exactement** ces noms de fichiers :
 
 | Fichier | Personne | Photo attendue |
 | --- | --- | --- |

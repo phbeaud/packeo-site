@@ -90,16 +90,6 @@ function Lane({ items, duration = 40, reverse = false, large = false, className 
           );
         })}
       </div>
-      <style>{`
-        @keyframes flow {
-          from { transform: translate(0, -50%); }
-          to { transform: translate(-50%, -50%); }
-        }
-        @keyframes flowReverse {
-          from { transform: translate(-50%, -50%); }
-          to { transform: translate(0, -50%); }
-        }
-      `}</style>
     </div>
   );
 }
@@ -114,13 +104,6 @@ function Belt({ offset = '50%' }) {
           animation: 'beltGlow 4s ease-in-out infinite',
         }}
       />
-      <style>{`
-        @keyframes beltGlow {
-          0%, 100% { transform: translateX(-100%); opacity: 0; }
-          50% { opacity: 1; }
-          100% { transform: translateX(100%); opacity: 0; }
-        }
-      `}</style>
     </div>
   );
 }

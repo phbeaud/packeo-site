@@ -5,8 +5,9 @@ import { useT, LangLink } from '../i18n/I18nContext';
 const BASE = import.meta.env.BASE_URL;
 const ICONS = [IcoRestaurant, IcoTransformation, IcoIndustriel];
 const IMAGES = [
-  `${BASE}images/clienteles/restaurants.jpg`,
-  `${BASE}images/produits/6c2bb86aa8cc8809b08564bee8bddddc.jpg`,
+  // Pas de photo pour Restaurants : le pictogramme IcoRestaurant prend le relais.
+  null,
+  `${BASE}images/produits/sous-vide-varietes.jpg`,
   null,
 ];
 
@@ -78,7 +79,7 @@ export default function Clienteles() {
                       {t.clienteles.segmentLabel} {s.tag}
                     </span>
                     <span className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center group-hover:border-ember group-hover:bg-ember/10 transition-all duration-500">
-                      <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                      <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
                         <path d="M1 6H11M11 6L6.5 1.5M11 6L6.5 10.5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
                       </svg>
                     </span>

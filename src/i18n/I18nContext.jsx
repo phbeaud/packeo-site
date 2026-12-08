@@ -40,15 +40,3 @@ export function LangLink({ to, ...rest }) {
   return <Link to={path} {...rest} />;
 }
 
-/**
- * Build a path keeping the active language. Useful for non-Link cases.
- */
-export function useLangPath() {
-  const { lang = 'fr' } = useParams();
-  const safe = ['fr', 'en'].includes(lang) ? lang : 'fr';
-  return (path) => {
-    if (path.startsWith('#')) return `/${safe}${path}`;
-    if (path === '/') return `/${safe}`;
-    return `/${safe}${path}`;
-  };
-}

@@ -3,7 +3,7 @@ import useCountUp from '../hooks/useCountUp';
 import { useT, LangLink } from '../i18n/I18nContext';
 
 const ICONS = [IcoBoite, IcoImportation, IcoEntrepot, IcoLivraison];
-const HREFS = ['/#modele', '/#modele', '/approche', '/approche'];
+const HREFS = ['/#modele', '/#modele', '/#capacites', '/#capacites'];
 
 export default function Operations() {
   const { t } = useT();
@@ -125,7 +125,7 @@ export default function Operations() {
                       {tile.title}
                     </span>
                     <span className="w-8 h-8 rounded-full border border-white/15 flex items-center justify-center flex-shrink-0 group-hover:border-ember group-hover:bg-ember/10 transition-all duration-500">
-                      <svg width="10" height="10" viewBox="0 0 12 12" fill="none">
+                      <svg width="10" height="10" viewBox="0 0 12 12" fill="none" aria-hidden="true">
                         <path d="M1 6H11M11 6L6.5 1.5M11 6L6.5 10.5" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" className="text-white/60 group-hover:text-ember transition-colors" />
                       </svg>
                     </span>

@@ -1,27 +1,41 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useT } from '../i18n/I18nContext';
+
+// Clé publique Web3Forms. Elle vit dans le bundle client par design du service :
+// ce n'est pas un secret. Obtenir la vôtre sur https://web3forms.com
+const WEB3FORMS_ACCESS_KEY = 'REMPLACER_PAR_VOTRE_CLE_WEB3FORMS';
 
 export default function Contact() {
   const { t } = useT();
-  const [submitted, setSubmitted] = useState(false);
+  // 'idle' | 'sending' | 'success' | 'error'
+  const [status, setStatus] = useState('idle');
+  const panelRef = useRef(null);
 
-  const onSubmit = (e) => {
+  const onSubmit = async (e) => {
     e.preventDefault();
+    setStatus('sending');
+
     const data = new FormData(e.target);
-    const subject = encodeURIComponent(
+    data.append('access_key', WEB3FORMS_ACCESS_KEY);
+    data.append(
+      'subject',
       `${t.contact.form.emailSubject} — ${data.get('entreprise') || ''}`
     );
-    const body = encodeURIComponent(
-      `${t.contact.form.name}: ${data.get('nom') || ''}\n` +
-        `${t.contact.form.company}: ${data.get('entreprise') || ''}\n` +
-        `${t.contact.form.email}: ${data.get('email') || ''}\n` +
-        `${t.contact.form.phone}: ${data.get('tel') || ''}\n` +
-        `${t.contact.form.sector}: ${data.get('secteur') || ''}\n` +
-        `${t.contact.form.interest}: ${data.get('interet') || ''}\n\n` +
-        `${t.contact.form.message}:\n${data.get('message') || ''}`
-    );
-    window.location.href = `mailto:info@packeo.ca?subject=${subject}&body=${body}`;
-    setSubmitted(true);
+    data.append('from_name', 'Site packeo.ca');
+    data.append('replyto', data.get('email') || '');
+
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        body: data,
+      });
+      const json = await res.json().catch(() => ({ success: false }));
+      setStatus(json.success ? 'success' : 'error');
+    } catch {
+      setStatus('error');
+    }
+    // Le panneau est annoncé aux lecteurs d'écran et reçoit le focus.
+    requestAnimationFrame(() => panelRef.current?.focus());
   };
 
   return (
@@ -48,29 +62,68 @@ export default function Contact() {
           </div>
 
           <div className="col-span-12 md:col-span-7">
-            {submitted ? (
-              <div className="reveal bg-ink-900 text-white rounded-[6px] p-8 md:p-12 min-h-[560px] flex flex-col justify-center" style={{ transitionDelay: '160ms' }}>
+            {status === 'success' || status === 'error' ? (
+              <div
+                ref={panelRef}
+                tabIndex={-1}
+                role="status"
+                aria-live="polite"
+                className="reveal bg-ink-900 text-white rounded-[6px] p-8 md:p-12 min-h-[560px] flex flex-col justify-center focus:outline-none"
+                style={{ transitionDelay: '160ms' }}
+              >
                 <div className="w-14 h-14 rounded-full bg-ember/20 border border-ember/40 flex items-center justify-center mb-8">
-                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                    <path d="M4 10L8.5 14.5L16 6" stroke="#E85D1F" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    {status === 'success' ? (
+                      <path d="M4 10L8.5 14.5L16 6" stroke="#E85D1F" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                    ) : (
+                      <>
+                        <path d="M10 5V11" stroke="#E85D1F" strokeWidth="1.8" strokeLinecap="round" />
+                        <circle cx="10" cy="14.5" r="1.1" fill="#E85D1F" />
+                      </>
+                    )}
                   </svg>
                 </div>
                 <h3 className="font-display text-3xl md:text-4xl font-semibold tracking-tight mb-5">
-                  {t.contact.success.title}
+                  {status === 'success' ? t.contact.success.title : t.contact.error.title}
                 </h3>
                 <p className="text-ink-200 text-base md:text-lg leading-relaxed max-w-md mb-10">
-                  {t.contact.success.body}
+                  {status === 'success' ? t.contact.success.body : t.contact.error.body}
                 </p>
+                {status === 'error' && (
+                  <div className="flex flex-wrap gap-4 mb-10">
+                    <a
+                      href="mailto:info@packeo.ca"
+                      className="font-display text-lg text-white border-b border-ember hover:text-ember transition-colors"
+                    >
+                      info@packeo.ca
+                    </a>
+                    <a
+                      href="tel:+14189536132"
+                      className="font-display text-lg text-white border-b border-ember hover:text-ember transition-colors"
+                    >
+                      418 953-6132
+                    </a>
+                  </div>
+                )}
                 <button
                   type="button"
-                  onClick={() => setSubmitted(false)}
+                  onClick={() => setStatus('idle')}
                   className="self-start text-[13px] uppercase tracking-[0.22em] text-ember font-medium hover:text-white transition-colors"
                 >
-                  {t.contact.success.again}
+                  {status === 'success' ? t.contact.success.again : t.contact.error.retry}
                 </button>
               </div>
             ) : (
               <form className="reveal bg-bone border border-ink-100 rounded-[6px] p-8 md:p-12" style={{ transitionDelay: '160ms' }} onSubmit={onSubmit}>
+                {/* Honeypot Web3Forms : invisible pour les humains, rempli par les bots. */}
+                <input
+                  type="checkbox"
+                  name="botcheck"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  className="hidden"
+                />
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <Field label={t.contact.form.name} name="nom" required />
                   <Field label={t.contact.form.company} name="entreprise" required />
@@ -93,10 +146,11 @@ export default function Contact() {
                   </p>
                   <button
                     type="submit"
-                    className="group inline-flex items-center justify-center gap-3 bg-ink-900 text-white text-sm font-medium px-7 py-4 rounded-full hover:bg-ember transition-colors duration-300"
+                    disabled={status === 'sending'}
+                    className="group inline-flex items-center justify-center gap-3 bg-ink-900 text-white text-sm font-medium px-7 py-4 rounded-full hover:bg-ember transition-colors duration-300 disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:bg-ink-900"
                   >
-                    {t.contact.form.submit}
-                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" className="transition-transform duration-300 group-hover:translate-x-0.5">
+                    {status === 'sending' ? t.contact.form.sending : t.contact.form.submit}
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-0.5">
                       <path d="M1 7H13M13 7L7.5 1.5M13 7L7.5 12.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
                     </svg>
                   </button>
@@ -125,7 +179,7 @@ function Field({ label, name, type = 'text', required }) {
       <span className="block text-[11px] uppercase tracking-[0.22em] text-ink-500 font-medium mb-3">
         {label}{required && <span className="text-ember ml-1">*</span>}
       </span>
-      <input name={name} type={type} required={required} className="w-full bg-transparent border-b border-ink-200 pb-3 text-ink-900 text-[15px] focus:outline-none focus:border-ink-900 transition-colors placeholder:text-ink-300" />
+      <input name={name} type={type} required={required} className="w-full bg-transparent border-b border-ink-200 pb-3 text-ink-900 text-[15px] focus:outline-none focus-visible:ring-2 focus-visible:ring-ember focus-visible:ring-offset-2 focus-visible:ring-offset-bone focus:border-ink-900 transition-colors placeholder:text-ink-300" />
     </label>
   );
 }
@@ -134,7 +188,7 @@ function Select({ label, name, options, placeholder }) {
   return (
     <label className="block">
       <span className="block text-[11px] uppercase tracking-[0.22em] text-ink-500 font-medium mb-3">{label}</span>
-      <select name={name} className="w-full bg-transparent border-b border-ink-200 pb-3 text-ink-900 text-[15px] focus:outline-none focus:border-ink-900 transition-colors">
+      <select name={name} className="w-full bg-transparent border-b border-ink-200 pb-3 text-ink-900 text-[15px] focus:outline-none focus-visible:ring-2 focus-visible:ring-ember focus-visible:ring-offset-2 focus-visible:ring-offset-bone focus:border-ink-900 transition-colors">
         <option value="">{placeholder}</option>
         {options.map((o) => (<option key={o} value={o}>{o}</option>))}
       </select>
@@ -146,7 +200,7 @@ function Textarea({ label, name }) {
   return (
     <label className="block">
       <span className="block text-[11px] uppercase tracking-[0.22em] text-ink-500 font-medium mb-3">{label}</span>
-      <textarea name={name} rows={4} className="w-full bg-transparent border-b border-ink-200 pb-3 text-ink-900 text-[15px] focus:outline-none focus:border-ink-900 transition-colors resize-none" />
+      <textarea name={name} rows={4} className="w-full bg-transparent border-b border-ink-200 pb-3 text-ink-900 text-[15px] focus:outline-none focus-visible:ring-2 focus-visible:ring-ember focus-visible:ring-offset-2 focus-visible:ring-offset-bone focus:border-ink-900 transition-colors resize-none" />
     </label>
   );
 }

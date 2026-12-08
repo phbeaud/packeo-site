@@ -37,7 +37,6 @@ export function LogoMark({ className = 'w-10 h-10', variant = 'dark' }) {
       <path d="M52 8 L86 2 L86 56 L52 64 Z" fill={boxMain} />
       <path d="M52 8 L86 2 L120 12 L86 18 Z" fill={boxTop} />
       <path d="M86 2 L120 12 L120 64 L86 68 Z" fill={boxRight} />
-      <path d="M86 18 L120 12 L120 64 L86 68 Z" fill={boxMain} opacity="0.0" />
     </svg>
   );
 }
@@ -65,4 +64,3 @@ export function LogoLockup({ className = '', variant = 'dark', tagline = null })
   );
 }
 
-export default LogoLockup;

@@ -30,7 +30,7 @@ export default function ContactCTA({ title, sub }) {
               className="group inline-flex items-center gap-3 bg-ink-900 text-white text-sm font-medium px-6 py-3.5 rounded-full hover:bg-ember transition-all duration-300"
             >
               {t.contactCTA.ctaPrimary}
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" className="transition-transform duration-300 group-hover:translate-x-0.5">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" className="transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true">
                 <path d="M1 7H13M13 7L7.5 1.5M13 7L7.5 12.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
               </svg>
             </LangLink>

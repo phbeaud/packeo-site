@@ -17,11 +17,11 @@ const ICONS = [
 const IMAGES = [
   `${BASE}images/produits/reduire-sur-emballage.jpg`,
   `${BASE}images/produits/1023large.webp`,
-  `${BASE}images/produits/Emb_123-128_CROP.jpg`,
+  `${BASE}images/produits/sacs-kraft.jpg`,
   `${BASE}images/produits/confezionamento-alimentare.i27211-kaxmrlR-w904-h452-l3.jpg`,
   `${BASE}images/produits/verre-conso.jpg`,
   null,
-  `${BASE}images/produits/hero-banner.png`,
+  `${BASE}images/produits/sur-mesure.jpg`,
 ];
 
 function Visual({ image, Icon, alt }) {
@@ -99,7 +99,7 @@ export default function Produits() {
                   </ul>
                   <span className="mt-auto inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-ember font-medium transition-all duration-300 group-hover:gap-3">
                     {t.produits.cta}
-                    <svg width="12" height="10" viewBox="0 0 12 10" fill="none">
+                    <svg width="12" height="10" viewBox="0 0 12 10" fill="none" aria-hidden="true">
                       <path d="M1 5H11M11 5L6.5 1M11 5L6.5 9" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
                     </svg>
                   </span>
