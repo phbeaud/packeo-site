@@ -3,7 +3,11 @@ import { useT } from '../i18n/I18nContext';
 
 // Clé publique Web3Forms. Elle vit dans le bundle client par design du service :
 // ce n'est pas un secret. Obtenir la vôtre sur https://web3forms.com
-const WEB3FORMS_ACCESS_KEY = 'REMPLACER_PAR_VOTRE_CLE_WEB3FORMS';
+const WEB3FORMS_ACCESS_KEY = '339931bc-98f2-423e-a252-340be6907bbf';
+
+// Adresse recevant une copie de chaque demande (double réception).
+// Laisser vide pour n'envoyer qu'à l'adresse liée à la clé.
+const COPY_TO = '';
 
 export default function Contact() {
   const { t } = useT();
@@ -23,6 +27,7 @@ export default function Contact() {
     );
     data.append('from_name', 'Site packeo.ca');
     data.append('replyto', data.get('email') || '');
+    if (COPY_TO) data.append('cc', COPY_TO);
 
     try {
       const res = await fetch('https://api.web3forms.com/submit', {
