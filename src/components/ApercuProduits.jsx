@@ -4,13 +4,13 @@ import {
   IcoSac,
   IcoSousVide,
   IcoPot,
-  IcoProtection,
+  IcoPalette,
   IcoSurMesure,
 } from './Pictograms';
 import { useT, LangLink } from '../i18n/I18nContext';
 
 const ICONS = [
-  IcoBoite, IcoContenant, IcoSac, IcoSousVide, IcoPot, IcoProtection, IcoSurMesure,
+  IcoBoite, IcoContenant, IcoSac, IcoSousVide, IcoPot, IcoPalette, IcoSurMesure,
 ];
 
 export default function ApercuProduits() {

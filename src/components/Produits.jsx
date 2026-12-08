@@ -5,14 +5,14 @@ import {
   IcoSac,
   IcoSousVide,
   IcoPot,
-  IcoProtection,
+  IcoPalette,
   IcoSurMesure,
 } from './Pictograms';
 import { useT, LangLink } from '../i18n/I18nContext';
 
 const BASE = import.meta.env.BASE_URL;
 const ICONS = [
-  IcoBoite, IcoContenant, IcoSac, IcoSousVide, IcoPot, IcoProtection, IcoSurMesure,
+  IcoBoite, IcoContenant, IcoSac, IcoSousVide, IcoPot, IcoPalette, IcoSurMesure,
 ];
 const IMAGES = [
   `${BASE}images/produits/reduire-sur-emballage.jpg`,

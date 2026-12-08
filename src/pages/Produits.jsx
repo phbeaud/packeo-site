@@ -1,5 +1,6 @@
 import PageHero from '../components/PageHero';
 import Produits from '../components/Produits';
+import PotsVerre from '../components/PotsVerre';
 import Conveyor from '../components/Conveyor';
 import ContactCTA from '../components/ContactCTA';
 import useSEO from '../hooks/useSEO';
@@ -28,6 +29,7 @@ export default function ProduitsPage() {
         sub={t.pageHero.produits.sub}
       />
       <Produits />
+      <PotsVerre />
       <Conveyor />
       <ContactCTA
         title={

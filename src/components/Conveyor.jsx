@@ -4,13 +4,13 @@ import {
   IcoSac,
   IcoSousVide,
   IcoPot,
-  IcoProtection,
+  IcoPalette,
   IcoSurMesure,
 } from './Pictograms';
 import { useT } from '../i18n/I18nContext';
 
 const families = [
-  IcoBoite, IcoContenant, IcoSac, IcoSousVide, IcoPot, IcoProtection, IcoSurMesure,
+  IcoBoite, IcoContenant, IcoSac, IcoSousVide, IcoPot, IcoPalette, IcoSurMesure,
 ];
 
 function makeLane(count = 12, offset = 0, scale = 1) {

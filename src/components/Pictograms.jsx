@@ -93,6 +93,26 @@ export function IcoProtection({ className, variant }) {
   );
 }
 
+export function IcoPalette({ className, variant }) {
+  const ink = useColors(variant);
+  return (
+    <Frame className={className}>
+      {/* Boîte du haut, sanglée */}
+      <rect x="23" y="7" width="18" height="15" stroke={ink} strokeWidth={STROKE} strokeLinejoin="round" />
+      <path d="M32 7 V22" stroke={EMBER} strokeWidth={STROKE * 1.5} />
+      {/* Deux boîtes du bas, sanglées */}
+      <rect x="13" y="22" width="19" height="16" stroke={ink} strokeWidth={STROKE} strokeLinejoin="round" />
+      <path d="M22.5 22 V38" stroke={EMBER} strokeWidth={STROKE * 1.5} />
+      <rect x="32" y="22" width="19" height="16" stroke={ink} strokeWidth={STROKE} strokeLinejoin="round" />
+      <path d="M41.5 22 V38" stroke={EMBER} strokeWidth={STROKE * 1.5} />
+      {/* Palette */}
+      <path d="M8 43 H56" stroke={EMBER} strokeWidth={STROKE * 1.7} strokeLinecap="round" />
+      <path d="M8 51 H56" stroke={EMBER} strokeWidth={STROKE * 1.7} strokeLinecap="round" />
+      <path d="M13 43 V51 M32 43 V51 M51 43 V51" stroke={EMBER} strokeWidth={STROKE * 1.4} strokeLinecap="round" />
+    </Frame>
+  );
+}
+
 export function IcoSurMesure({ className, variant }) {
   const ink = useColors(variant);
   return (
