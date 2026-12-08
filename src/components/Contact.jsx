@@ -7,7 +7,7 @@ const WEB3FORMS_ACCESS_KEY = '339931bc-98f2-423e-a252-340be6907bbf';
 
 // Adresse recevant une copie de chaque demande (double réception).
 // Laisser vide pour n'envoyer qu'à l'adresse liée à la clé.
-const COPY_TO = '';
+const COPY_TO = 'pbeaudoin@neobexgroup.com';
 
 export default function Contact() {
   const { t } = useT();
