@@ -1,26 +1,28 @@
-# Photos d'emballage
+# Images du site
 
-Glissez vos photos ici avec **exactement** ces noms de fichiers :
+Les chemins réellement utilisés sont définis **dans les composants**, pas ici.
+Pour savoir quelle image sert où, chercher `images/` dans :
 
-## `produits/` — Cartes de la section Produits
+- `src/components/Produits.jsx` — les 7 cartes de familles de produits
+- `src/components/Clienteles.jsx` — les 3 cartes de segments
+- `src/components/Equipe.jsx` — les portraits (mappés par nom)
+- `src/components/Hero.jsx` et `Showcase.jsx` — visuels de fond
 
-| Fichier                              | Photo attendue                                    |
-| ------------------------------------ | ------------------------------------------------- |
-| `produits/contenants.jpg`            | Foodservice (boîtes pizza, gobelets, sac kraft)   |
-| `produits/sacs.jpg`                  | Sacs kraft à fenêtre transparente                 |
-| `produits/sous-vide.jpg`             | Viande emballée sous vide                         |
-| `produits/pots.jpg`                  | Bouteilles, pots de verre étiquetés               |
+## Si une image manque
 
-## `clienteles/` — Fond des cartes Clientèles
+Rien ne casse : le composant bascule sur un pictogramme de marque
+(`src/components/Pictograms.jsx`) ou sur les initiales pour un portrait.
+C'est voulu — mais ça veut aussi dire qu'une image mal nommée disparaît
+en silence. Vérifier le rendu après ajout.
 
-| Fichier                              | Photo attendue                                    |
-| ------------------------------------ | ------------------------------------------------- |
-| `clienteles/restaurants.jpg`         | (optionnel) Cuisine de restaurant                 |
-| `clienteles/transformation.jpg`      | Variété d'emballages sous vide (charcuterie)      |
+## Avant d'ajouter une photo
 
-## Notes
+Toujours redimensionner et recompresser :
 
-- **Si un fichier est manquant**, le site affiche automatiquement le pictogramme à la place — aucune erreur.
-- Formats acceptés : `.jpg`, `.jpeg`, `.png`, `.webp` (mais nommez-les `.jpg` peu importe le format réel, ou modifiez l'extension dans le code).
-- Aucune compression nécessaire avant : Vite optimise au build.
-- Une fois les photos déposées, lancez `npm run deploy` pour publier la nouvelle version.
+```bash
+sips -Z 1200 -s format jpeg -s formatOptions 82 source.png --out destination.jpg
+```
+
+Une photo d'appareil non traitée pèse 1 à 2 Mo et porte ses métadonnées EXIF ;
+après traitement elle tombe sous 300 Ko. Utiliser un nom de fichier descriptif
+(`sacs-kraft.jpg` et non `IMG_4821.jpg`) : c'est lu par les moteurs de recherche.
