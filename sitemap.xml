@@ -5,7 +5,7 @@
   <!-- FR Accueil -->
   <url>
     <loc>https://packeo.ca/fr</loc>
-    <lastmod>2026-04-22</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="fr-ca" href="https://packeo.ca/fr" />
@@ -15,7 +15,7 @@
   <!-- EN Home -->
   <url>
     <loc>https://packeo.ca/en</loc>
-    <lastmod>2026-04-22</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="fr-ca" href="https://packeo.ca/fr" />
@@ -26,7 +26,7 @@
   <!-- FR Produits -->
   <url>
     <loc>https://packeo.ca/fr/produits</loc>
-    <lastmod>2026-04-22</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="fr-ca" href="https://packeo.ca/fr/produits" />
@@ -35,7 +35,7 @@
   <!-- EN Products -->
   <url>
     <loc>https://packeo.ca/en/produits</loc>
-    <lastmod>2026-04-22</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="fr-ca" href="https://packeo.ca/fr/produits" />
@@ -45,7 +45,7 @@
   <!-- FR Approche -->
   <url>
     <loc>https://packeo.ca/fr/approche</loc>
-    <lastmod>2026-04-22</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="fr-ca" href="https://packeo.ca/fr/approche" />
@@ -54,7 +54,7 @@
   <!-- EN Approach -->
   <url>
     <loc>https://packeo.ca/en/approche</loc>
-    <lastmod>2026-04-22</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="fr-ca" href="https://packeo.ca/fr/approche" />
@@ -64,7 +64,7 @@
   <!-- FR Équipe -->
   <url>
     <loc>https://packeo.ca/fr/equipe</loc>
-    <lastmod>2026-09-09</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="fr-ca" href="https://packeo.ca/fr/equipe" />
@@ -73,7 +73,7 @@
   <!-- EN Team -->
   <url>
     <loc>https://packeo.ca/en/equipe</loc>
-    <lastmod>2026-09-09</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="fr-ca" href="https://packeo.ca/fr/equipe" />
