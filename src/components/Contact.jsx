@@ -1,13 +1,16 @@
 import { useRef, useState } from 'react';
 import { useT } from '../i18n/I18nContext';
 
-// Clé publique Web3Forms. Elle vit dans le bundle client par design du service :
-// ce n'est pas un secret. Obtenir la vôtre sur https://web3forms.com
-const WEB3FORMS_ACCESS_KEY = '339931bc-98f2-423e-a252-340be6907bbf';
-
-// Adresse recevant une copie de chaque demande (double réception).
-// Laisser vide pour n'envoyer qu'à l'adresse liée à la clé.
-const COPY_TO = 'pbeaudoin@neobexgroup.com';
+// Clés publiques Web3Forms, une par boîte de réception. Elles vivent dans le
+// bundle client par design du service : ce ne sont pas des secrets.
+// Chaque clé est liée à une adresse chez https://web3forms.com, et la demande
+// est envoyée à toutes en parallèle — le champ `cc` n'est pas honoré sur le
+// plan gratuit, il est recopié dans le corps du message au lieu d'ajouter un
+// destinataire. Deux envois valent mieux : si l'un échoue, l'autre passe.
+const WEB3FORMS_KEYS = [
+  '339931bc-98f2-423e-a252-340be6907bbf', // → pbeaudoin@neobexgroup.com
+  'CLE_POUR_INFO_PACKEO',                 // → info@packeo.ca
+].filter((k) => k && !k.startsWith('CLE_'));
 
 export default function Contact() {
   const { t } = useT();
@@ -19,26 +22,25 @@ export default function Contact() {
     e.preventDefault();
     setStatus('sending');
 
-    const data = new FormData(e.target);
-    data.append('access_key', WEB3FORMS_ACCESS_KEY);
-    data.append(
-      'subject',
-      `${t.contact.form.emailSubject} — ${data.get('entreprise') || ''}`
-    );
-    data.append('from_name', 'Site packeo.ca');
-    data.append('replyto', data.get('email') || '');
-    if (COPY_TO) data.append('cc', COPY_TO);
+    const form = e.target;
+    const subject = `${t.contact.form.emailSubject} — ${new FormData(form).get('entreprise') || ''}`;
 
-    try {
-      const res = await fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        body: data,
-      });
-      const json = await res.json().catch(() => ({ success: false }));
-      setStatus(json.success ? 'success' : 'error');
-    } catch {
-      setStatus('error');
-    }
+    // Un envoi par clé : chaque clé a sa propre boîte de destination.
+    const sendTo = (key) => {
+      const data = new FormData(form);
+      data.append('access_key', key);
+      data.append('subject', subject);
+      data.append('from_name', 'Site packeo.ca');
+      data.append('replyto', data.get('email') || '');
+      return fetch('https://api.web3forms.com/submit', { method: 'POST', body: data })
+        .then((res) => res.json())
+        .then((json) => json.success === true);
+    };
+
+    const results = await Promise.allSettled(WEB3FORMS_KEYS.map(sendTo));
+    // La demande est considérée transmise dès qu'une boîte l'a reçue.
+    const delivered = results.some((r) => r.status === 'fulfilled' && r.value);
+    setStatus(delivered ? 'success' : 'error');
     // Le panneau est annoncé aux lecteurs d'écran et reçoit le focus.
     requestAnimationFrame(() => panelRef.current?.focus());
   };
