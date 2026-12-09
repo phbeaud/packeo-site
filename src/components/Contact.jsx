@@ -9,7 +9,7 @@ import { useT } from '../i18n/I18nContext';
 // destinataire. Deux envois valent mieux : si l'un échoue, l'autre passe.
 const WEB3FORMS_KEYS = [
   '339931bc-98f2-423e-a252-340be6907bbf', // → pbeaudoin@neobexgroup.com
-  'CLE_POUR_INFO_PACKEO',                 // → info@packeo.ca
+  'a2921dcf-9171-4331-bd85-ae55163fe8cd', // → info@packeo.ca
 ].filter((k) => k && !k.startsWith('CLE_'));
 
 export default function Contact() {
